@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: db
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: nutri_user
+      POSTGRES_PASSWORD: nutri_password
+      POSTGRES_DB: nutri_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
